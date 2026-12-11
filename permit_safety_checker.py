@@ -100,7 +100,7 @@ def main():
     parser.add_argument("json_file", type=Path, help="path to a JSON file containing domain and message fields")
     args = parser.parse_args()
     try:
-        data = json.loads(args.json_file.read_text(encoding="utf-8"), object_pairs_hook=_unique_object)
+        data = json.loads(args.json_file.read_text(encoding="utf-8-sig"), object_pairs_hook=_unique_object)
         print(inspect(data, int(datetime.now(timezone.utc).timestamp())))
     except (OSError, json.JSONDecodeError, ValueError, OverflowError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
